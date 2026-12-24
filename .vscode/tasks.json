@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run tests",
+            "type": "shell",
+            "command": "C:/venvs/virtual-mouse/Scripts/python.exe -m pytest tests",
+            "group": "test"
+        },
+        {
+            "label": "Build exe",
+            "type": "shell",
+            "command": "powershell -File \"${workspaceFolder}/build.ps1\"",
+            "group": "build"
+        }
+    ]
+}
