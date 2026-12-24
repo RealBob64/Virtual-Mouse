@@ -58,6 +58,9 @@ class Controller:
     mode="absolute": the hand's place in the camera picture is the cursor's place on screen.
     """
     DEADZONE_PX = 3          # absolute mode: ignore sub-3px jitter
+    REWIND_MAX = 0.6         # how far back (s) a click may look for the spot the user aimed at
+    DWELL_SECONDS = 0.15     # holding still this long counts as 'aiming at it'
+    DWELL_RADIUS = 10        # px: how still the cursor must be during that time
     HISTORY_SECONDS = 2.0    # how far back cursor positions are remembered (for click rewind)
 
     # relative mode (distances are in "camera widths", i.e. 1.0 = the whole picture's width)
@@ -225,14 +228,30 @@ class Controller:
         """
         if anchor is None:
             return
-        target = None
-        for t, x, y in self.history:
+        hist = list(self.history)
+        idx = None
+        for i, (t, _, _) in enumerate(hist):
             if t <= anchor:
-                target = (x, y)
+                idx = i
             else:
                 break
-        if target is None:
+        if idx is None:
             return
+        target = (hist[idx][1], hist[idx][2])
+        # The hand usually starts to drift a moment *before* the finger visibly moves. Look back
+        # for the place where the cursor was last holding still (the spot the user aimed at).
+        for j in range(idx, -1, -1):
+            tj = hist[j][0]
+            if anchor - tj > self.REWIND_MAX:
+                break
+            win = [h for h in hist[:j + 1] if tj - h[0] <= self.DWELL_SECONDS]
+            if len(win) < 3 or tj - win[0][0] < 0.6 * self.DWELL_SECONDS:
+                continue
+            cx = sum(h[1] for h in win) / len(win)
+            cy = sum(h[2] for h in win) / len(win)
+            if max(math.hypot(h[1] - cx, h[2] - cy) for h in win) <= self.DWELL_RADIUS:
+                target = (cx, cy)
+                break
         if (self.last_sent is None or abs(target[0] - self.last_sent[0]) >= 1
                 or abs(target[1] - self.last_sent[1]) >= 1):
             pyautogui.moveTo(int(target[0]), int(target[1]))
