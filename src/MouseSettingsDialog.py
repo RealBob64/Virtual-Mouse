@@ -18,6 +18,7 @@ class SettingsDialog(QDialog):
         super().__init__(parent)
         self.settings = settings
         self.setWindowTitle("Settings")
+        self.setMinimumWidth(440)
 
         # --- widgets, filled with the current saved values ---
         self.camera_combo = QComboBox()
@@ -57,7 +58,11 @@ class SettingsDialog(QDialog):
         form.addRow("Movement:", self.movement_combo)
         form.addRow("Pause/resume hotkey:", self.hotkey_edit)
 
+        form.setVerticalSpacing(14)
+        form.setHorizontalSpacing(18)
         layout = QVBoxLayout()
+        layout.setContentsMargins(26, 24, 26, 22)
+        layout.setSpacing(10)
         layout.addLayout(form)
         layout.addWidget(self.start_minimized_box)
         layout.addWidget(self.auto_calibrate_box)

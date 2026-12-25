@@ -11,8 +11,10 @@ from MouseTray import MouseTray
 from MouseWorker import MouseWorker
 from MouseGUI import MouseGUI
 from MouseHotkey import HotkeyListener
+from MouseTheme import apply_theme
 
 app = QApplication(sys.argv)
+apply_theme(app)
 
 settings = Settings()
 worker = MouseWorker(settings)
@@ -38,7 +40,7 @@ if QSystemTrayIcon.isSystemTrayAvailable():
         if text.startswith("Calibrated") and not window.isVisible() else None)
     tray.show()
 
-window.resize(800, 600)
+window.resize(760, 740)
 if tray is None or not settings.get("start_minimized"):
     window.show()
 

@@ -10,6 +10,16 @@ from MouseSettingsDialog import SettingsDialog
 
 
 class MouseGUI(QWidget):
+    # what the screen says for each internal gesture name (display only)
+    GESTURE_NAMES = {
+        "MOVE": "Move",
+        "LEFT_UP": "Left Click", "LEFT_DOWN": "Left Click",
+        "RIGHT_UP": "Right Click", "RIGHT_DOWN": "Right Click",
+        "SCROLL": "Scroll",
+        "CALIBRATING": "Calibrating",
+        "NONE": "None",
+    }
+
     def __init__(self, worker, settings):
         super().__init__()
 
@@ -23,9 +33,15 @@ class MouseGUI(QWidget):
         self.setWindowTitle("Virtual Mouse")
 
         # --- UI Elements ---
-        self.video_label = QLabel()
+        self.video_label = QLabel("Starting camera...")
+        self.video_label.setObjectName("video")
+        self.video_label.setAlignment(Qt.AlignCenter)
+        self.video_label.setMinimumSize(660, 500)
         self.gesture_label = QLabel("Gesture: None")
+        self.gesture_label.setObjectName("chip")
         self.status_label = QLabel("Starting calibration...")
+        self.status_label.setObjectName("status")
+        self.status_label.setWordWrap(True)
 
         #self.mouse3d = MouseWidget()
         #self.mouse3d.setMinimumSize(300, 300)
@@ -35,33 +51,62 @@ class MouseGUI(QWidget):
         self.toggle_button.clicked.connect(self.toggle_worker)
 
         self.calibrate_button = QPushButton("Calibrate")
+        self.calibrate_button.setObjectName("primary")
+        self.calibrate_button.setCursor(Qt.PointingHandCursor)
+        self.toggle_button.setCursor(Qt.PointingHandCursor)
         self.calibrate_button.clicked.connect(self.calibrate)
 
         self.settings_button = QPushButton("Settings")
+        self.settings_button.setCursor(Qt.PointingHandCursor)
         self.settings_button.clicked.connect(self.open_settings)
 
         self.sensitivity_slider = QSlider(Qt.Horizontal)
         self.sensitivity_slider.setMinimum(1)
         self.sensitivity_slider.setMaximum(10)
         self.sensitivity_slider.setValue(self.settings.get("sensitivity"))
+        self.sensitivity_slider.setFixedWidth(170)
+        self.sensitivity_value = QLabel(str(self.sensitivity_slider.value()))   # just shows the number
+        self.sensitivity_value.setObjectName("value")
+        self.sensitivity_slider.valueChanged.connect(lambda v: self.sensitivity_value.setText(str(v)))
         self.sensitivity_slider.valueChanged.connect(self.update_sensitivity)
         self.sensitivity_slider.sliderReleased.connect(self.save_sensitivity)
 
         # --- Layouts ---
         main_layout = QVBoxLayout()
+        main_layout.setContentsMargins(24, 20, 24, 24)
+        main_layout.setSpacing(16)
+
+        title = QLabel("Virtual Mouse")
+        title.setObjectName("title")
+        subtitle = QLabel("Control your computer with your hand")
+        subtitle.setObjectName("subtitle")
+        title_box = QVBoxLayout()
+        title_box.setSpacing(0)
+        title_box.addWidget(title)
+        title_box.addWidget(subtitle)
+        header = QHBoxLayout()
+        header.addLayout(title_box)
+        header.addStretch(1)
+        header.addWidget(self.gesture_label, 0, Qt.AlignVCenter)
 
         top_layout = QHBoxLayout()
         top_layout.addWidget(self.video_label)
         #top_layout.addWidget(self.mouse3d)
 
+        sens_caption = QLabel("Sensitivity")
+        sens_caption.setObjectName("caption")
         controls_layout = QHBoxLayout()
+        controls_layout.setSpacing(10)
         controls_layout.addWidget(self.toggle_button)
         controls_layout.addWidget(self.calibrate_button)
         controls_layout.addWidget(self.settings_button)
+        controls_layout.addStretch(1)
+        controls_layout.addWidget(sens_caption)
         controls_layout.addWidget(self.sensitivity_slider)
+        controls_layout.addWidget(self.sensitivity_value)
 
-        main_layout.addLayout(top_layout)
-        main_layout.addWidget(self.gesture_label)
+        main_layout.addLayout(header)
+        main_layout.addLayout(top_layout, 1)
         main_layout.addWidget(self.status_label)
         main_layout.addLayout(controls_layout)
 
@@ -87,7 +132,7 @@ class MouseGUI(QWidget):
         self.video_label.setPixmap(pixmap)
 
     def update_gesture(self, gesture):
-        self.gesture_label.setText(f"Gesture: {gesture}")
+        self.gesture_label.setText(f"Gesture: {self.GESTURE_NAMES.get(gesture, gesture)}")
 
         # update 3D mouse
         #self.mouse3d.update_state(gesture)

@@ -1,3 +1,4 @@
+import textwrap
 import time
 
 import cv2
@@ -12,8 +13,14 @@ from MouseCameras import open_camera
 
 
 def _put_text(frame, text, y, scale=0.6):
-    cv2.putText(frame, text, (10, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), 4, cv2.LINE_AA)
-    cv2.putText(frame, text, (10, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 1, cv2.LINE_AA)
+    """Draw text on the camera picture, wrapped onto several lines so nothing is cut off at
+    the right edge. Returns the y of the last line drawn (so the next text can go below it)."""
+    chars = max(20, int((frame.shape[1] - 24) / (17 * scale)))     # roughly how many fit
+    for line in textwrap.wrap(text, chars) or [""]:
+        cv2.putText(frame, line, (10, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), 4, cv2.LINE_AA)
+        cv2.putText(frame, line, (10, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 1, cv2.LINE_AA)
+        y += int(38 * scale)
+    return y - int(38 * scale)
 
 
 class MouseWorker(QThread):
@@ -196,12 +203,12 @@ class MouseWorker(QThread):
             self.status_ready.emit("Calibrated - move your hand to control the mouse")
             return "NONE"
 
-        _put_text(frame, calibrator.message(now), 28)
+        last_y = _put_text(frame, calibrator.message(now), 28)
         progress = calibrator.progress(now)
         cv2.rectangle(frame, (10, h - 24), (w - 10, h - 10), (80, 80, 80), 1)
         cv2.rectangle(frame, (10, h - 24), (10 + int((w - 20) * progress), h - 10), (0, 200, 0), -1)
         if landmarks is None:
-            _put_text(frame, "No hand detected", 56)
+            _put_text(frame, "No hand detected", last_y + 30)
         return "CALIBRATING"
 
     def _control(self, landmarks, now):
