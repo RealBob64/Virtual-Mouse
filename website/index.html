@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Mouse — Control your computer with your hand</title>
+<meta name="description" content="Move the cursor and click with a wave of your hand. Virtual Mouse turns any webcam into a touch-free mouse. Free download for Windows.">
+<meta name="theme-color" content="#07070d">
+<meta property="og:title" content="Virtual Mouse — Control your computer with your hand"><meta property="og:description" content="Move the cursor and click with a wave of your hand. Virtual Mouse turns any webcam into a touch-free mouse. Free download for Windows."><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/demo.js" defer></script></head>
+<body>
+<div class="bg-glow"><i></i><i></i><i></i></div><div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 14l24 20-11 2 6 12-6 3-6-12-8 8z" fill="#07070d"/></svg>Virtual Mouse</a>
+  <nav class="nav-links">
+    <a href="/" data-nav="home">Home</a>
+    <a href="/#how" data-nav="how">How it works</a>
+    <a href="/#features" data-nav="features">Features</a>
+    <a href="/faq.html" data-page="faq">FAQ</a>
+    <a class="btn btn-primary btn-sm" href="/download.html" style="color:#0a0a12;margin-left:6px">Download</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span></button>
+</div></header>
+
+<main>
+<section class="hero" data-nav="home"><div class="container">
+  <div class="pill reveal"><b>NEW</b> Version 1.0 for Windows is here</div>
+  <h1 class="reveal d1">Your hand is the <span class="grad-text">mouse now.</span></h1>
+  <p class="lead reveal d2">Virtual Mouse turns any ordinary webcam into a touch-free mouse. Hold your hand like you would hold a mouse, move, and click with a lift of a finger. No gloves. No sensors. No cloud.</p>
+  <div class="cta-row reveal d3">
+    <a class="btn btn-primary btn-lg" data-download href="/download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download for Windows</a>
+    <a class="btn btn-ghost btn-lg" href="#watch">Watch it work</a>
+  </div>
+  <p class="fineprint reveal d3">Free · <span data-size></span> · v<span data-version></span></p>
+  <div class="demo-wrap reveal"><div class="demo-frame">
+    <canvas id="hero-demo" width="960" height="540" aria-label="Animated demonstration: a small hand movement moves the cursor across the screen and finger lifts click."></canvas>
+    <div class="demo-caption" id="hero-cap">Move your hand a little — <span>and the cursor goes a long way</span></div>
+  </div></div>
+</div></section>
+
+<section class="strip" data-nav="home" style="padding-top:0"><div class="container">
+  <div class="strip-grid reveal">
+    <div class="stat"><b class="grad-text">21</b><span>hand points tracked live</span></div>
+    <div class="stat"><b class="grad-text">0</b><span>video frames leave your PC</span></div>
+    <div class="stat"><b class="grad-text">1</b><span>regular webcam is all you need</span></div>
+    <div class="stat"><b class="grad-text">~1 min</b><span>to calibrate to your hand</span></div>
+  </div>
+  <div class="marquee"><div class="marquee-track">
+    <span>Browse the web</span><span>Give presentations</span><span>Cook & scroll recipes</span><span>Control a media PC</span><span>Rest your wrist</span><span>Work from the couch</span><span>Teach a class</span><span>Stay clean in the lab</span><span>Browse the web</span><span>Give presentations</span><span>Cook & scroll recipes</span><span>Control a media PC</span><span>Rest your wrist</span><span>Work from the couch</span><span>Teach a class</span><span>Stay clean in the lab</span>
+  </div></div>
+</div></section>
+
+<section id="why" data-nav="home"><div class="container">
+  <div class="head center reveal"><span class="eyebrow">Why Virtual Mouse</span>
+    <h2>A mouse is a thing you have to <span class="grad-text">reach for.</span></h2>
+    <p>Sticky hands in the kitchen, a presentation across the room, a wrist that needs a break, a mouse you forgot at home. Your hand is already there. Virtual Mouse just listens to it.</p></div>
+  <div class="cases">
+    <div class="case reveal"><div class="emoji">🎤</div><h3>Present freely</h3><p>Step away from the keyboard and still drive your slides.</p></div>
+    <div class="case reveal d1"><div class="emoji">🍳</div><h3>Hands-on, mouse-off</h3><p>Flip through a recipe without touching a screen with floury fingers.</p></div>
+    <div class="case reveal d2"><div class="emoji">🦾</div><h3>Give your wrist a rest</h3><p>A different way to point and click when a regular mouse is tiring.</p></div>
+    <div class="case reveal d3"><div class="emoji">🛋️</div><h3>Couch computing</h3><p>Run a media PC from across the room with nothing but a webcam.</p></div>
+  </div>
+</div></section>
+
+<section id="watch" class="video-sec" data-nav="home"><div class="container">
+  <div class="head center reveal"><span class="eyebrow">See it in action</span>
+    <h2>Small movements. <span class="grad-text">Big reach.</span></h2>
+    <p>Just like a real mouse, a small movement of your hand carries the cursor across the whole screen. Lift a finger to click.</p></div>
+  <div class="demo-wrap reveal"><div class="demo-frame player">
+    <canvas id="video-demo" width="960" height="540" aria-label="Product demonstration video"></canvas>
+    <div class="demo-caption" id="video-cap">Press play</div>
+    <div class="bigplay" id="bigplay" role="button" aria-label="Play demo"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+    <div class="controls">
+      <button class="play" id="pp" aria-label="Play / pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></button>
+      <div class="timeline"><i id="tl"></i></div><div class="time" id="tm">0:00 / 0:00</div>
+    </div>
+  </div></div>
+</div></section>
+
+<section id="how" data-nav="how"><div class="container">
+  <div class="head reveal"><span class="eyebrow">How it works</span>
+    <h2>Three steps. <span class="grad-text">No learning curve.</span></h2>
+    <p>If you know how to use a mouse, you already know how to use this.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"/><path d="M3 12h2M19 12h2M12 3v2M12 19v2"/></svg></div><h3>Calibrate once</h3><p>Show the app how you hold a mouse, how you left click and how you right click. It tunes itself to your hand, your habits and your webcam.</p></div>
+    <div class="step reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h3>Hold it like a mouse</h3><p>Rest your hand in the air as if it were on a mouse. While your hand is in that grip the cursor follows it. Lift out of the grip and the cursor stays right where you left it.</p></div>
+    <div class="step reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6 1.5L16 20l-3 1-3-6.5L5 19z"/></svg></div><h3>Lift to click</h3><p>Lift your index finger to left click. Lift your middle finger to right click. The app even goes back to the spot you were aiming at, so your click lands where you meant it to.</p></div>
+  </div>
+</div></section>
+
+<section id="features" data-nav="features"><div class="container">
+  <div class="head reveal"><span class="eyebrow">Features</span>
+    <h2>Built to feel like <span class="grad-text">a real mouse.</span></h2></div>
+  <div class="bento">
+    <div class="tile t-a reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M13 6l6 6-6 6"/></svg></div><h3>Mouse-style movement</h3><p>Move your hand a little and the cursor travels far, and faster strokes go farther, exactly like pointer acceleration on a real mouse. Prefer a direct "hand position = screen position" feel? Switch modes in Settings.</p>
+      <div class="mini">Sensitivity<div class="bar"><i></i></div></div></div>
+    <div class="tile t-b reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Private by design</h3><p>The camera feed is processed on your computer and never uploaded.</p><div style="margin-top:18px"><span class="tag">100% on-device</span></div></div>
+    <div class="tile t-c reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Learns your hand</h3><p>A guided calibration adapts to how you move, including the little twitches of nearby fingers.</p></div>
+    <div class="tile t-d reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6 1.5L16 20l-3 1-3-6.5L5 19z"/></svg></div><h3>Click where you aimed</h3><p>Your hand shifts as you click. Virtual Mouse rewinds the cursor to where it was holding still.</p></div>
+    <div class="tile t-e reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></div><h3>Lives in the tray</h3><p>Minimise it and forget it. Pause or resume any time with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>.</p></div>
+    <div class="tile t-f reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Tough on shaky tracking</h3><p>Steadied hand tracking, dropped-frame tolerance and a grip that follows you as you shift, so one blurry frame doesn't derail you.</p></div>
+    <div class="tile t-g reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div><h3>Works with the webcam you own</h3><p>Built-in laptop camera or a USB one. Pick the camera and tune the sensitivity in Settings.</p></div>
+  </div>
+</div></section>
+
+<section id="gestures" data-nav="features"><div class="container">
+  <div class="head center reveal"><span class="eyebrow">The gestures</span>
+    <h2>Only three things to <span class="grad-text">remember.</span></h2></div>
+  <div class="gestures">
+    <div class="g reveal"><canvas id="g-move" width="480" height="300"></canvas><h3>Move</h3><p>Keep your hand in the mouse grip and move it. The cursor follows.</p></div>
+    <div class="g reveal d1"><canvas id="g-left" width="480" height="300"></canvas><h3>Left click</h3><p>Lift your <b>index</b> finger and put it back down.</p></div>
+    <div class="g reveal d2"><canvas id="g-right" width="480" height="300"></canvas><h3>Right click</h3><p>Lift your <b>middle</b> finger and put it back down.</p></div>
+  </div>
+</div></section>
+
+<section><div class="container"><div class="cta-card reveal">
+  <h2>Ready to leave the mouse <span class="grad-text">behind?</span></h2>
+  <p>Free for Windows. Download, unzip, calibrate, and you are pointing with your hand in about a minute.</p>
+  <div class="cta-row"><a class="btn btn-primary btn-lg" data-download href="/download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download Virtual Mouse</a><a class="btn btn-ghost btn-lg" href="/faq.html">Read the FAQ</a></div>
+</div></div></section>
+</main>
+<footer><div class="container">
+  <div class="foot">
+    <div><a class="brand" href="/">Virtual Mouse</a><p>Control your computer with your hand and a normal webcam. Everything runs on your device.</p></div>
+    <div class="foot-links">
+      <div><h4>Product</h4><a href="/#how" data-nav="how">How it works</a><a href="/#features" data-nav="features">Features</a><a href="/download.html">Download</a></div>
+      <div><h4>Help</h4><a href="/faq.html">FAQ</a><a href="/download.html#install">Install guide</a><a href="/privacy.html">Privacy</a></div>
+    </div>
+  </div>
+  <p class="copy">© <span data-year></span> Virtual Mouse. Made with ♥ for people who like their hands free.</p>
+</div></footer>
+<div class="toast" role="status"></div>
+<script src="/js/config.js"></script>
+<script src="/js/main.js"></script>
+<script>
+addEventListener("load", function(){
+  var fmt=function(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+  VMDemo.create(document.getElementById("hero-demo"),{captionEl:document.getElementById("hero-cap")});
+  var tl=document.getElementById("tl"),tm=document.getElementById("tm"),pp=document.getElementById("pp"),big=document.getElementById("bigplay");
+  var v=VMDemo.create(document.getElementById("video-demo"),{autoplay:false,captionEl:document.getElementById("video-cap"),
+    onTime:function(p,t,d){tl.style.width=(p*100)+"%";tm.textContent=fmt(t)+" / "+fmt(d)}});
+  tm.textContent="0:00 / "+fmt(v.duration);
+  var icoPlay='<path d="M6 4l14 8-14 8z"/>',icoPause='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  function set(){pp.firstElementChild.innerHTML=v.paused?icoPlay:icoPause;big.classList.toggle("hide",!v.paused)}
+  function toggle(){v.paused?v.play():v.pause();set()}
+  pp.onclick=toggle;big.onclick=toggle;
+  VMDemo.gestureThumb(document.getElementById("g-move"),"move");
+  VMDemo.gestureThumb(document.getElementById("g-left"),"index");
+  VMDemo.gestureThumb(document.getElementById("g-right"),"middle");
+});
+</script></body></html>
